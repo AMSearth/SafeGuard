@@ -1,0 +1,8 @@
+/* Strictly scoped ad-network selectors to avoid false positives */
+ins.adsbygoogle,
+[id^="google_ads_iframe_"],
+[id^="div-gpt-ad-"],
+.taboola-container,
+.OUTBRAIN {
+  display: none !important;
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeGuard Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>SafeGuard</h1>
+        <p class="tagline">Internet Safety &amp; Privacy Shield</p>
+      </div>
+      <span id="status-pill" class="pill">Active</span>
+    </header>
+
+    <section class="site-card">
+      <div class="site-info">
+        <span class="site-label">Current site</span>
+        <strong id="site-host" class="site-host">—</strong>
+      </div>
+      <button id="allowlist-btn" class="btn-secondary" type="button" disabled>
+        Pause on site
+      </button>
+    </section>
+
+    <section class="shields" aria-label="Protection Shields">
+      <label class="shield-row">
+        <div>
+          <span class="shield-title">Ad Blocker</span>
+          <span class="shield-desc">Blocks ad networks &amp; empty slots</span>
+        </div>
+        <input type="checkbox" data-ruleset="ads_ruleset">
+      </label>
+
+      <label class="shield-row">
+        <div>
+          <span class="shield-title">Tracker Blocker</span>
+          <span class="shield-desc">Blocks analytics &amp; tracking pixels</span>
+        </div>
+        <input type="checkbox" data-ruleset="trackers_ruleset">
+      </label>
+
+      <label class="shield-row">
+        <div>
+          <span class="shield-title">SafeSearch &amp; YouTube</span>
+          <span class="shield-desc">Forces SafeSearch &amp; Restricted Mode</span>
+        </div>
+        <input type="checkbox" data-ruleset="safesearch_ruleset">
+      </label>
+
+      <label class="shield-row">
+        <div>
+          <span class="shield-title">HTTPS &amp; Threat Shield</span>
+          <span class="shield-desc">Upgrades HTTP &amp; blocks phishing</span>
+        </div>
+        <input type="checkbox" data-ruleset="security_ruleset">
+      </label>
+
+      <label class="shield-row">
+        <div>
+          <span class="shield-title">Clean URLs</span>
+          <span class="shield-desc">Strips utm, fbclid &amp; gclid params</span>
+        </div>
+        <input type="checkbox" data-ruleset="clean_urls_ruleset">
+      </label>
+    </section>
+
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

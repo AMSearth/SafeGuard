@@ -1,0 +1,14 @@
+/* Hide YouTube feed, banner, sidebar, and overlay ad containers when active */
+html.safeguard-yt-ads ytd-ad-slot-renderer,
+html.safeguard-yt-ads ytd-banner-promo-renderer,
+html.safeguard-yt-ads ytd-promoted-sparkles-web-renderer,
+html.safeguard-yt-ads ytd-display-ad-renderer,
+html.safeguard-yt-ads ytd-companion-slot-renderer,
+html.safeguard-yt-ads ytd-in-feed-ad-layout-renderer,
+html.safeguard-yt-ads ytd-action-companion-ad-renderer,
+html.safeguard-yt-ads #player-ads,
+html.safeguard-yt-ads #masthead-ad,
+html.safeguard-yt-ads .ytp-ad-overlay-container,
+html.safeguard-yt-ads .ytp-ad-text-overlay {
+  display: none !important;
+}

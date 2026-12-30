@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "priority": 20,
+    "action": {
+      "type": "upgradeScheme"
+    },
+    "condition": {
+      "urlFilter": "|http://*",
+      "excludedRequestDomains": ["localhost", "127.0.0.1"],
+      "excludedInitiatorDomains": ["localhost", "127.0.0.1"],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "stylesheet",
+        "script",
+        "image",
+        "font",
+        "object",
+        "xmlhttprequest",
+        "ping",
+        "media",
+        "websocket",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 15,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/blocked/blocked.html"
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "malware.testing.google.test",
+        "phishing.testing.google.test",
+        "coinhive.com",
+        "coin-hive.com",
+        "cryptoloot.pro"
+      ],
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 15,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "malware.testing.google.test",
+        "phishing.testing.google.test",
+        "coinhive.com",
+        "coin-hive.com",
+        "cryptoloot.pro"
+      ],
+      "resourceTypes": ["script", "sub_frame", "xmlhttprequest", "websocket"]
+    }
+  }
+]

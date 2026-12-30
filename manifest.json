@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "SafeGuard — Ad, Tracker & SafeSearch Shield",
+  "version": "1.0.0",
+  "description": "Blocks ads and trackers, enforces SafeSearch and YouTube Restricted Mode, upgrades connections to HTTPS, and strips tracking parameters.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.google.com/*",
+    "https://*.bing.com/*",
+    "https://*.duckduckgo.com/*",
+    "https://*.search.yahoo.com/*",
+    "https://*.search.brave.com/*",
+    "https://*.youtube.com/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "SafeGuard Shield"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content/cosmetic.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*.youtube.com/*"],
+      "css": ["content/youtube-ads.css"],
+      "js": ["content/youtube-ads.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked/blocked.html",
+        "blocked/blocked.css",
+        "blocked/blocked.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads_ruleset",
+        "enabled": true,
+        "path": "rules/ads.json"
+      },
+      {
+        "id": "trackers_ruleset",
+        "enabled": true,
+        "path": "rules/trackers.json"
+      },
+      {
+        "id": "safesearch_ruleset",
+        "enabled": true,
+        "path": "rules/safesearch.json"
+      },
+      {
+        "id": "security_ruleset",
+        "enabled": true,
+        "path": "rules/security.json"
+      },
+      {
+        "id": "clean_urls_ruleset",
+        "enabled": false,
+        "path": "rules/clean_urls.json"
+      }
+    ]
+  }
+}
